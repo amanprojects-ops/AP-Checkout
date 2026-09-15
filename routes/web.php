@@ -47,12 +47,10 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
-// ─── Payment Page (Public — for customers) ────────────────────────────────
-
-Route::get('/pay/{token}',    [PaymentLinkController::class, 'show'])->name('payment.show');
-Route::post('/pay/{token}',   [PaymentLinkController::class, 'process'])->name('payment.process');
-Route::get('/success',        [PaymentLinkController::class, 'success'])->name('payment.success');
-
+// ─── Public Payment Links ──────────────────────────────────────────────────
+Route::get('/pay/{token}', [PaymentLinkController::class, 'show'])->name('payment.show');
+Route::post('/pay/{token}', [PaymentLinkController::class, 'process'])->name('payment.process');
+Route::get('/pay/success/{order}', [PaymentLinkController::class, 'success'])->name('payment.success');
 // ─── Callback Routes (Webhook — no CSRF) ─────────────────────────────────
 
 Route::prefix('callback')->withoutMiddleware([\App\Http\Middleware\VerifyCsrfToken::class])->group(function () {
