@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') | {{ $siteSettings->brand_name ?? 'UPI Gateway' }}</title>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>{{ $siteSettings->seo_title ?? $siteSettings->brand_name ?? 'UPI Gateway' }} | @yield('title', 'Dashboard')</title>
+    @if(!empty($siteSettings->seo_description))
+        <meta name="description" content="{{ $siteSettings->seo_description }}">
+    @endif
+    <link rel="icon" href="{{ !empty($siteSettings->favicon_url) ? asset(ltrim($siteSettings->favicon_url, '/')) : '/favicon.ico' }}">
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,6 +456,11 @@
         <div class="nav-item">
             <a href="{{ route('admin.settings.edit') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                 <i class="ri-settings-4-line"></i> Site Settings
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="{{ route('admin.system.manager') }}" class="nav-link {{ request()->routeIs('admin.system.*') ? 'active' : '' }}">
+                <i class="ri-tools-line"></i> System Manager
             </a>
         </div>
         @endif

@@ -42,4 +42,16 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Profile updated successfully.');
     }
+
+    public function bindTelegram(Request $request)
+    {
+        $request->validate([
+            'telegram_chat_id' => 'required|string|max:100',
+        ]);
+
+        $user = auth()->user();
+        $user->update(['telegram_chat_id' => $request->telegram_chat_id]);
+
+        return back()->with('success', 'Telegram account connected successfully.');
+    }
 }

@@ -12,6 +12,7 @@ use App\Http\Controllers\PayoutController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\SystemManagerController;
 use App\Http\Controllers\CallbackController;
 use Illuminate\Support\Facades\Route;
 
@@ -74,6 +75,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/profile',   [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile',   [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'changePassword'])->name('profile.password');
+    Route::put('/profile/telegram', [ProfileController::class, 'bindTelegram'])->name('profile.telegram');
 
     // Transactions
     Route::get('/transactions',          [TransactionController::class, 'index'])->name('transactions.index');
@@ -166,5 +168,12 @@ Route::middleware(['auth'])->group(function () {
 
         // All Reports
         Route::get('/reports',           [TransactionController::class, 'reports'])->name('reports');
+
+        // System Manager
+        Route::get('/system-manager',           [SystemManagerController::class, 'index'])->name('system.manager');
+        Route::put('/system-manager/seo',       [SystemManagerController::class, 'updateSeo'])->name('system.seo');
+        Route::put('/system-manager/media',     [SystemManagerController::class, 'updateMedia'])->name('system.media');
+        Route::put('/system-manager/smtp',      [SystemManagerController::class, 'updateSmtp'])->name('system.smtp');
+        Route::put('/system-manager/telegram',  [SystemManagerController::class, 'updateTelegram'])->name('system.telegram');
     });
 });

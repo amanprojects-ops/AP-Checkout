@@ -133,6 +133,25 @@
                 </div>
             </div>
         </div>
+
+        <div class="card-glass mt-4">
+            <div class="card-header-glass">
+                <i class="ri-telegram-line"></i> Telegram Bot Binding
+            </div>
+            <div class="card-body-glass">
+                <p class="text-muted small">Connect your Telegram account to receive instant notifications for successful payments.</p>
+                
+                <form method="POST" action="{{ route('profile.telegram') }}">
+                    @csrf
+                    @method('PUT')
+                    <div class="mb-3">
+                        <label class="text-muted small text-uppercase">Your Telegram Chat ID</label>
+                        <input type="text" name="telegram_chat_id" class="form-control mt-1" value="{{ old('telegram_chat_id', $user->telegram_chat_id ?? '') }}" placeholder="e.g. 123456789" style="background:rgba(0,0,0,0.2); color:white; border-color:var(--border);">
+                    </div>
+                    <button type="submit" class="btn-primary-g w-100 py-2"><i class="ri-save-line"></i> Save Telegram ID</button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 @endsection
