@@ -105,9 +105,26 @@ class TransactionController extends Controller
      * Admin — reports table (HDFC/gateway reports)
      * Fixes: status comparison — was using == 3, now uses proper string values
      */
-    public function reports()
+    public function reports(Request $request)
     {
+        $startDate = $request->input('start_date', now()->startOfMonth()->format('Y-m-d'));
+        $endDate   = $request->input('end_date', now()->format('Y-m-d'));
+        $gateway   = $request->input('gateway');
+
+        $query = Order::whereDate('create_date', '>=', $startDate)
+            ->whereDate('create_date', '<=', $endDate);
+
+        if ($gateway) {
+            $query->where('method', $gateway);
+        }
+
+        $stats = [
+            'success_amount' => (clone $query)->success()->sum('amount'),
+            'failed_amount'  => (clone $query)->failure()->sum('amount'),
+            'pending_amount' => (clone $query)->pending()->sum('amount'),
+        ];
+
         $siteSettings = DB::table('site_settings')->first();
-        return view('admin.transactions.reports', compact('siteSettings'));
+        return view('admin.transactions.reports', compact('siteSettings', 'stats'));
     }
 }

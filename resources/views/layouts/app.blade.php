@@ -429,6 +429,11 @@
                 <i class="ri-vip-crown-line"></i> Subscription
             </a>
         </div>
+        <div class="nav-item">
+            <a href="{{ route('settlements.index') }}" class="nav-link {{ request()->routeIs('settlements.*') ? 'active' : '' }}">
+                <i class="ri-bank-card-fill"></i> Settlements
+            </a>
+        </div>
 
         {{-- Admin Only --}}
         @if(auth()->user()->isAdmin())
@@ -446,6 +451,11 @@
         <div class="nav-item">
             <a href="{{ route('admin.transactions.index') }}" class="nav-link {{ request()->routeIs('admin.transactions.*') ? 'active' : '' }}">
                 <i class="ri-file-list-3-line"></i> All Transactions
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="{{ route('admin.settlements.index') }}" class="nav-link {{ request()->routeIs('admin.settlements.*') ? 'active' : '' }}">
+                <i class="ri-bank-line"></i> Manage Settlements
             </a>
         </div>
         <div class="nav-item">

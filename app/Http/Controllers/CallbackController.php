@@ -31,6 +31,10 @@ class CallbackController extends Controller
             'gateway_txn' => $gatewayTxn ?? $order->gateway_txn,
         ]);
 
+        if ($status === 'SUCCESS') {
+            User::where('id', $order->user_id)->increment('wallet_balance', $order->amount);
+        }
+
         // Send callback to merchant's webhook if configured
         $this->notifyMerchant($order);
 

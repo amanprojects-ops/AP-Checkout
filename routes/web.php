@@ -13,6 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\SystemManagerController;
+use App\Http\Controllers\SettlementController;
 use App\Http\Controllers\CallbackController;
 use Illuminate\Support\Facades\Route;
 
@@ -141,6 +142,10 @@ Route::middleware(['auth'])->group(function () {
     // Subscription
     Route::get('/subscription',  [SubscriptionController::class, 'index'])->name('subscription');
 
+    // Settlements
+    Route::get('/settlements',   [SettlementController::class, 'index'])->name('settlements.index');
+    Route::post('/settlements',  [SettlementController::class, 'store'])->name('settlements.store');
+
     // ─── Admin Only Routes ────────────────────────────────────────────────
 
     Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -165,6 +170,10 @@ Route::middleware(['auth'])->group(function () {
         // Admin Transactions (all users)
         Route::get('/transactions',      [TransactionController::class, 'adminIndex'])->name('transactions.index');
         Route::get('/transactions/data', [TransactionController::class, 'adminData'])->name('transactions.data');
+
+        // Admin Settlements
+        Route::get('/settlements',           [SettlementController::class, 'adminIndex'])->name('settlements.index');
+        Route::put('/settlements/{id}',      [SettlementController::class, 'adminUpdate'])->name('settlements.update');
 
         // All Reports
         Route::get('/reports',           [TransactionController::class, 'reports'])->name('reports');

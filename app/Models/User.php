@@ -22,7 +22,7 @@ class User extends Authenticatable
         'bharatpe_connected', 'googlepay_connected', 'mobikwik_connected',
         'sbi_connected', 'freecharge_connected', 'amazonpay_connected',
         'instance_id', 'instance_secret', 'fixed_navbar', 'fixed_layout',
-        'sidebar_layout', 'box_style', 'theme_color',
+        'sidebar_layout', 'box_style', 'theme_color', 'telegram_chat_id', 'wallet_balance',
     ];
 
     protected $hidden = [
@@ -30,11 +30,12 @@ class User extends Authenticatable
     ];
 
     protected $casts = [
-        'otp_expiry'  => 'datetime',
-        'expiry'      => 'date',
-        'password'    => 'hashed',
-        'is_otp'      => 'string',
-        'acc_lock'    => 'integer',
+        'otp_expiry'     => 'datetime',
+        'expiry'         => 'date',
+        'password'       => 'hashed',
+        'is_otp'         => 'string',
+        'acc_lock'       => 'integer',
+        'wallet_balance' => 'decimal:2',
     ];
 
     // ─── Roles ────────────────────────────────────────────────
