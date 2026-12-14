@@ -24,8 +24,8 @@ Multi-gateway UPI payment orchestration, hosted checkout links (`/pay/{token}`),
 ## 60-Second Local Quick Start
 
 ```bash
-git clone <your-repository-url> New_UPi_Gateway
-cd New_UPi_Gateway
+git clone https://github.com/amanprojects-ops/AP-Checkout.git
+cd AP-Checkout
 composer install
 cp .env.example .env
 php artisan key:generate
