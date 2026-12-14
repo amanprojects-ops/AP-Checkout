@@ -64,21 +64,22 @@
 
                         <div class="col-md-3">
                             <label class="form-label text-muted small text-uppercase">Role *</label>
-                            <select name="role" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="role" class="form-select" required>
                                 <option value="User" {{ old('role', $editUser->role) == 'User' ? 'selected' : '' }}>User</option>
+                                <option value="Merchant" {{ old('role', $editUser->role) == 'Merchant' ? 'selected' : '' }}>Merchant</option>
                                 <option value="Admin" {{ old('role', $editUser->role) == 'Admin' ? 'selected' : '' }}>Admin</option>
                             </select>
                         </div>
                         <div class="col-md-3">
                             <label class="form-label text-muted small text-uppercase">Status *</label>
-                            <select name="status" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="status" class="form-select" required>
                                 <option value="Active" {{ old('status', $editUser->status) == 'Active' ? 'selected' : '' }}>Active</option>
                                 <option value="Banned" {{ old('status', $editUser->status) == 'Banned' ? 'selected' : '' }}>Banned</option>
                             </select>
                         </div>
                         <div class="col-md-3">
                             <label class="form-label text-muted small text-uppercase">API Mode *</label>
-                            <select name="user_mode" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="user_mode" class="form-select" required>
                                 <option value="Live" {{ old('user_mode', $editUser->user_mode) == 'Live' ? 'selected' : '' }}>Live (Production)</option>
                                 <option value="Test" {{ old('user_mode', $editUser->user_mode) == 'Test' ? 'selected' : '' }}>Test (Sandbox)</option>
                             </select>
@@ -86,8 +87,7 @@
                         <div class="col-md-3">
                             <label class="form-label text-muted small text-uppercase">New Password</label>
                             <input type="password" name="password" class="form-control" minlength="8"
-                                placeholder="Leave blank to keep"
-                                style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                                placeholder="Leave blank to keep">
                         </div>
                         
                         <div class="col-12 mt-4">
