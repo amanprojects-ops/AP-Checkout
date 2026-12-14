@@ -26,6 +26,7 @@
 
     <style>
         :root {
+            color-scheme: dark;
             --sidebar-width: 260px;
             --sidebar-collapsed: 72px;
             --topbar-height: 64px;
@@ -38,10 +39,10 @@
             --info: #06b6d4;
             --bg-main: #0f0f23;
             --bg-sidebar: #12122e;
-            --bg-card: rgba(255,255,255,0.04);
-            --border: rgba(255,255,255,0.08);
-            --text: rgba(255,255,255,0.87);
-            --text-muted: rgba(255,255,255,0.45);
+            --bg-card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.12);
+            --text: rgba(255,255,255,0.92);
+            --text-muted: rgba(255,255,255,0.70);
         }
 
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -219,47 +220,119 @@
         .page-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
 
         .card-glass {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 16px;
             overflow: hidden;
+            backdrop-filter: blur(12px);
         }
         .card-glass .card-header-glass {
             padding: 18px 24px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             font-size: 0.95rem;
             font-weight: 600;
-            color: white;
+            color: #ffffff;
         }
         .card-glass .card-body-glass { padding: 24px; }
 
+        /* ─── Form Controls & Dropdown Visibility ─── */
+        .form-control,
+        .form-select,
+        select.form-select,
+        select {
+            background-color: #1a1a36 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 8px !important;
+            padding: 9px 14px !important;
+            font-size: 0.88rem !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        select:focus {
+            background-color: #222248 !important;
+            color: #ffffff !important;
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+            outline: none !important;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4) !important;
+        }
+
+        /* Crucial fix for options list visibility in Chrome/Edge on Windows */
+        select option,
+        .form-select option {
+            background-color: #161630 !important;
+            color: #ffffff !important;
+            padding: 10px 14px !important;
+        }
+
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+            background-position: right 14px center !important;
+            background-size: 14px 12px !important;
+            background-repeat: no-repeat !important;
+            padding-right: 40px !important;
+        }
+
+        .form-label {
+            color: rgba(255, 255, 255, 0.82) !important;
+            font-weight: 600 !important;
+            margin-bottom: 6px !important;
+            font-size: 0.82rem !important;
+            letter-spacing: 0.04em !important;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.68) !important;
+        }
+
         /* ─── Tables ──────────────────────────────── */
         .table-glass {
-            --bs-table-bg: transparent;
-            --bs-table-color: var(--text);
-            --bs-table-border-color: var(--border);
-            --bs-table-hover-bg: rgba(99,102,241,0.08);
+            --bs-table-bg: transparent !important;
+            --bs-table-color: rgba(255, 255, 255, 0.9) !important;
+            --bs-table-border-color: rgba(255, 255, 255, 0.08) !important;
+            --bs-table-hover-bg: rgba(99,102,241,0.08) !important;
+            --bs-table-hover-color: #ffffff !important;
+            color: rgba(255, 255, 255, 0.9) !important;
         }
         .table-glass thead th {
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 14px 16px;
-            border-bottom-color: var(--border);
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-size: 0.76rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.06em !important;
+            padding: 14px 16px !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+            background: rgba(255, 255, 255, 0.02) !important;
         }
-        .table-glass td { padding: 14px 16px; vertical-align: middle; font-size: 0.875rem; }
+        .table-glass td {
+            padding: 14px 16px !important;
+            vertical-align: middle !important;
+            font-size: 0.875rem !important;
+            color: rgba(255, 255, 255, 0.88) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+        }
+        .table-glass tbody tr:hover td {
+            background-color: rgba(99, 102, 241, 0.06) !important;
+        }
 
         /* ─── Badges ──────────────────────────────── */
-        .badge-success { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-        .badge-pending { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-        .badge-failed  { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+        .badge-success { background: rgba(16,185,129,0.2) !important; color: #34d399 !important; border: 1px solid rgba(16,185,129,0.3) !important; }
+        .badge-pending, .badge-warning { background: rgba(245,158,11,0.2) !important; color: #fbbf24 !important; border: 1px solid rgba(245,158,11,0.3) !important; }
+        .badge-failed, .badge-danger { background: rgba(239,68,68,0.2) !important; color: #f87171 !important; border: 1px solid rgba(239,68,68,0.3) !important; }
+        .badge-secondary { background: rgba(255,255,255,0.12) !important; color: rgba(255,255,255,0.85) !important; border: 1px solid rgba(255,255,255,0.2) !important; }
+        .badge-primary, .badge-info { background: rgba(99,102,241,0.2) !important; color: #a5b4fc !important; border: 1px solid rgba(99,102,241,0.3) !important; }
         .badge-pill { border-radius: 100px; padding: 4px 12px; font-size: 0.75rem; font-weight: 600; }
 
         /* ─── Buttons ─────────────────────────────── */
         .btn-glass {
-            background: rgba(255,255,255,0.06);
-            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: var(--text);
             border-radius: 8px;
             padding: 8px 16px;
@@ -267,7 +340,7 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .btn-glass:hover { background: rgba(255,255,255,0.1); color: white; }
+        .btn-glass:hover { background: rgba(255,255,255,0.14); color: white; border-color: rgba(255, 255, 255, 0.25); }
         .btn-primary-g {
             background: linear-gradient(135deg, #6366f1, #8b5cf6);
             border: none; color: white;
@@ -277,20 +350,73 @@
         }
         .btn-primary-g:hover { opacity: 0.9; transform: translateY(-1px); }
 
-        /* ─── DataTables dark ─────────────────────── */
+        /* ─── DataTables Dark Theme & Full Visibility ─── */
+        .dataTables_wrapper,
+        .dt-container {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
         .dataTables_wrapper .dataTables_length select,
-        .dataTables_wrapper .dataTables_filter input {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 8px;
-            padding: 6px 10px;
+        .dt-container .dt-length select,
+        .dataTables_wrapper .dataTables_filter input,
+        .dt-container .dt-search input {
+            background-color: #1a1a36 !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            padding: 6px 12px !important;
         }
         .dataTables_wrapper .dataTables_length label,
+        .dt-container .dt-length label,
         .dataTables_wrapper .dataTables_filter label,
-        .dataTables_wrapper .dataTables_info { color: var(--text-muted); font-size: 0.82rem; }
-        .dataTables_wrapper .paginate_button { color: var(--text-muted) !important; }
-        .dataTables_wrapper .paginate_button.current { background: var(--primary) !important; color: white !important; border-color: var(--primary) !important; border-radius: 6px; }
+        .dt-container .dt-search label,
+        .dataTables_wrapper .dataTables_info,
+        .dt-container .dt-info {
+            color: rgba(255, 255, 255, 0.7) !important;
+            font-size: 0.84rem !important;
+        }
+        .dataTables_wrapper .paginate_button,
+        .dt-container .paginate_button,
+        .dataTables_wrapper .pagination .page-item .page-link,
+        .dt-container .pagination .page-item .page-link {
+            background-color: #1a1a36 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: rgba(255, 255, 255, 0.85) !important;
+            border-radius: 6px !important;
+            margin: 0 2px !important;
+        }
+        .dataTables_wrapper .paginate_button.current,
+        .dt-container .paginate_button.current,
+        .dataTables_wrapper .pagination .page-item.active .page-link,
+        .dt-container .pagination .page-item.active .page-link {
+            background: #6366f1 !important;
+            border-color: #6366f1 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+        }
+        .dataTables_wrapper .paginate_button:hover:not(.current),
+        .dt-container .paginate_button:hover:not(.current),
+        .dataTables_wrapper .pagination .page-item .page-link:hover {
+            background: rgba(99, 102, 241, 0.25) !important;
+            color: #ffffff !important;
+            border-color: rgba(99, 102, 241, 0.4) !important;
+        }
+        .dataTables_wrapper .paginate_button.disabled,
+        .dt-container .paginate_button.disabled,
+        .dataTables_wrapper .pagination .page-item.disabled .page-link {
+            opacity: 0.4 !important;
+            cursor: not-allowed !important;
+        }
+
+        /* ─── Modal Visibility ─── */
+        .modal-content {
+            background-color: #151532 !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+        }
+        .modal-header { border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important; }
+        .modal-footer { border-top: 1px solid rgba(255, 255, 255, 0.08) !important; }
 
         /* ─── Alert Blocks ────────────────────────── */
         .alert-glass { border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; margin-bottom: 16px; }
