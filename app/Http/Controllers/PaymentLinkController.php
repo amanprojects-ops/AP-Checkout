@@ -33,7 +33,9 @@ class PaymentLinkController extends Controller
             abort(403, 'Merchant account suspended.');
         }
 
-        return view('payment.show', compact('user', 'token'));
+        $siteSettings = \DB::table('site_settings')->first();
+
+        return view('payment.show', compact('user', 'token', 'siteSettings'));
     }
 
     /**
@@ -64,9 +66,9 @@ class PaymentLinkController extends Controller
             'amount'          => $request->amount,
             'customer_mobile' => $request->mobile,
             'customer_name'   => $request->name,
-            'redirect_url'    => route('payment.success', ['order' => $orderId]), // We'll add this route later
+            'redirect_url'    => route('payment.success', ['order' => $orderId]),
             'method'          => $request->route,
-            'user_mode'       => $user->user_mode === 'Test' ? '1' : '2',
+            'user_mode'       => '2',
             'create_date'     => now(),
         ]);
 
@@ -74,8 +76,9 @@ class PaymentLinkController extends Controller
             $router = app(PaymentRouterService::class);
             $result = $router->route($request->route, $order, $user, $request->all());
 
-            if (isset($result['status']) && $result['status'] === true && isset($result['payment_url'])) {
-                return redirect($result['payment_url']);
+            $redirectUrl = $result['payment_url'] ?? $result['upiLink'] ?? null;
+            if (isset($result['status']) && $result['status'] === true && $redirectUrl) {
+                return redirect($redirectUrl);
             }
 
             return back()->with('error', $result['message'] ?? 'Gateway failed to initiate transaction.');
