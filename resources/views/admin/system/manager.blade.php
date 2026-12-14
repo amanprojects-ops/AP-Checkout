@@ -120,7 +120,7 @@
                     
                     <div class="form-group mb-4">
                         <label class="form-label text-muted small text-uppercase">Encryption</label>
-                        <select name="smtp_encryption" class="form-select" style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                        <select name="smtp_encryption" class="form-select">
                             <option value="">None</option>
                             <option value="tls" {{ (old('smtp_encryption', $apiSettings->smtp_encryption ?? '') == 'tls') ? 'selected' : '' }}>TLS</option>
                             <option value="ssl" {{ (old('smtp_encryption', $apiSettings->smtp_encryption ?? '') == 'ssl') ? 'selected' : '' }}>SSL</option>
