@@ -15,6 +15,7 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\SystemManagerController;
 use App\Http\Controllers\SettlementController;
 use App\Http\Controllers\CallbackController;
+use App\Http\Controllers\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -25,10 +26,8 @@ use Illuminate\Support\Facades\Route;
 
 // ─── Public Routes ────────────────────────────────────────────────────────
 
-Route::get('/', function () {
-    $siteSettings = \DB::table('site_settings')->first();
-    return view('welcome', compact('siteSettings'));
-})->name('home');
+Route::get('/', [PublicPageController::class, 'home'])->name('home');
+Route::get('/docs', [PublicPageController::class, 'docs'])->name('public.docs');
 
 // ─── Auth Routes ──────────────────────────────────────────────────────────
 
@@ -134,13 +133,13 @@ Route::middleware(['auth'])->group(function () {
 
     // Payout
     Route::get('/payout/upi',    [PayoutController::class, 'upiForm'])->name('payout.upi.form');
-    Route::post('/payout/upi',   [PayoutController::class, 'upiPayout'])->name('payout.upi');
+    Route::post('/payout/upi',   [PayoutController::class, 'processUpi'])->name('payout.upi.process');
     Route::get('/payout/bank',   [PayoutController::class, 'bankForm'])->name('payout.bank.form');
-    Route::post('/payout/bank',  [PayoutController::class, 'bankPayout'])->name('payout.bank');
-    Route::post('/payout/status',[PayoutController::class, 'status'])->name('payout.status');
+    Route::post('/payout/bank',  [PayoutController::class, 'processBank'])->name('payout.bank.process');
 
     // Subscription
     Route::get('/subscription',  [SubscriptionController::class, 'index'])->name('subscription');
+    Route::post('/subscription/renew', [SubscriptionController::class, 'renew'])->name('subscription.renew');
 
     // Settlements
     Route::get('/settlements',   [SettlementController::class, 'index'])->name('settlements.index');
