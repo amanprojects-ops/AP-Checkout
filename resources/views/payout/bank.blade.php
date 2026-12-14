@@ -51,7 +51,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label text-muted small text-uppercase">Transfer Mode *</label>
-                            <select name="transfer_mode" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="transfer_mode" class="form-select" required>
                                 <option value="IMPS" {{ old('transfer_mode') == 'IMPS' ? 'selected' : '' }}>IMPS (Instant)</option>
                                 <option value="NEFT" {{ old('transfer_mode') == 'NEFT' ? 'selected' : '' }}>NEFT (Standard)</option>
                                 <option value="RTGS" {{ old('transfer_mode') == 'RTGS' ? 'selected' : '' }}>RTGS (Large Amount)</option>
