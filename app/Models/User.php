@@ -50,6 +50,21 @@ class User extends Authenticatable
         return $this->role === 'User';
     }
 
+    public function isMerchant(): bool
+    {
+        return $this->role === 'Merchant';
+    }
+
+    public function getStatusAttribute(): string
+    {
+        return $this->isAccountBanned() ? 'Banned' : 'Active';
+    }
+
+    public function setStatusAttribute($value): void
+    {
+        $this->attributes['acc_ban'] = strtolower($value) === 'banned' ? 'on' : 'off';
+    }
+
     // ─── Relationships ────────────────────────────────────────
 
     public function orders(): HasMany
@@ -81,11 +96,21 @@ class User extends Authenticatable
 
     // ─── Helpers ──────────────────────────────────────────────
 
-    public static function generateInstanceId(int $length = 16): string
+    public static function generateInstanceId(string|int $prefixOrLength = 16): string
     {
+        $prefix = 'I';
+        $length = 16;
+
+        if (is_int($prefixOrLength)) {
+            $length = $prefixOrLength;
+        } elseif (is_string($prefixOrLength) && !empty($prefixOrLength)) {
+            $prefix = strtoupper(substr($prefixOrLength, 0, 3));
+        }
+
         $characters  = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        $randomString = 'I';
-        for ($i = 1; $i < $length - 6; $i++) {
+        $randomString = $prefix;
+        $loopCount = max(4, $length - strlen($prefix) - 9);
+        for ($i = 0; $i < $loopCount; $i++) {
             $randomString .= $characters[random_int(0, strlen($characters) - 1)];
         }
         $lastSixDigits = substr((string) time(), -6);
