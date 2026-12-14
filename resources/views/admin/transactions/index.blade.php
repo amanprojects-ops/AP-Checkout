@@ -15,7 +15,7 @@
         <div class="row g-3 align-items-center">
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">Status Filter</label>
-                <select class="form-select" id="statusFilter" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <select class="form-select" id="statusFilter">
                     <option value="">All Statuses</option>
                     <option value="SUCCESS">Success</option>
                     <option value="PENDING">Pending</option>
@@ -24,7 +24,7 @@
             </div>
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">Gateway</label>
-                <select class="form-select" id="gatewayFilter" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <select class="form-select" id="gatewayFilter">
                     <option value="">All Gateways</option>
                     <option value="phonepe">PhonePe</option>
                     <option value="bharatpe">BharatPe</option>
