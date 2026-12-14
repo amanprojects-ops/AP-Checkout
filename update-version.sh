@@ -91,7 +91,12 @@ REL_ZIP="releases/ap-checkout-v${NEW_VER}.zip"
   echo ""
   echo "### Changes"
   if [[ -n "$PREV_TAG" ]]; then
-    git log "${PREV_TAG}..HEAD" --pretty=format:"- %s (%h)"
+    CHANGES="$(git log "${PREV_TAG}..HEAD" --pretty=format:"- %s (%h)")"
+    if [[ -n "$CHANGES" ]]; then
+      echo "$CHANGES"
+    else
+      echo "- Version bump and release maintenance"
+    fi
   else
     git log -n 20 --pretty=format:"- %s (%h)"
   fi
