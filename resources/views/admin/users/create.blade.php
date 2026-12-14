@@ -63,14 +63,15 @@
 
                         <div class="col-md-4">
                             <label class="form-label text-muted small text-uppercase">Role *</label>
-                            <select name="role" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="role" class="form-select" required>
                                 <option value="User" {{ old('role') == 'User' ? 'selected' : '' }}>User</option>
+                                <option value="Merchant" {{ old('role') == 'Merchant' ? 'selected' : '' }}>Merchant</option>
                                 <option value="Admin" {{ old('role') == 'Admin' ? 'selected' : '' }}>Admin</option>
                             </select>
                         </div>
                         <div class="col-md-4">
                             <label class="form-label text-muted small text-uppercase">Status *</label>
-                            <select name="status" class="form-select" required style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                            <select name="status" class="form-select" required>
                                 <option value="Active" {{ old('status') == 'Active' ? 'selected' : '' }}>Active</option>
                                 <option value="Banned" {{ old('status') == 'Banned' ? 'selected' : '' }}>Banned</option>
                             </select>
@@ -78,8 +79,7 @@
                         <div class="col-md-4">
                             <label class="form-label text-muted small text-uppercase">Password *</label>
                             <input type="password" name="password" class="form-control" required minlength="8"
-                                placeholder="Min 8 characters"
-                                style="background:rgba(255,255,255,0.05); color:white; border-color:var(--border);">
+                                placeholder="Min 8 characters">
                         </div>
                         
                         <div class="col-12 mt-4">
