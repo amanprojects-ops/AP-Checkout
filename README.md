@@ -1,59 +1,70 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AP Checkout - New UPI Gateway
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Multi-gateway UPI payment orchestration, hosted checkout links (`/pay/{token}`), wallet settlements, and REST APIs built with **Laravel 12** (PHP 8.2+) and **MySQL / MariaDB**.
 
-## About Laravel
+> **Status Snapshot:** Auth, Merchant/Admin Dashboards, User & Merchant Management, Hosted Checkout + QR, Settlements, System Manager (SEO/Media/SMTP/Telegram), Payment APIs, and `PhonePeService` are implemented. Other gateway adapters in `PaymentRouterService` (`BharatPe`, `GooglePay`, `Paytm`, `HDFC`, `SBI`, `Mobikwik`, `Freecharge`, `ByteVIP`) and live `PayoutApiController` bank/UPI dispatch remain scaffolded / `TODO`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Quick Access Guide (Multi-Part Docs)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Part | Topic | Quick Links |
+|---|---|---|
+| **Part 1** | **Git Download, Local Setup & Testing** | [Setup Steps](documentation/01-local-setup-and-testing.md#step-by-step-local-setup) · [Run & Test](documentation/01-local-setup-and-testing.md#automated-tests-php-artisan-test) · [Troubleshooting](documentation/01-local-setup-and-testing.md#scheduled-jobs--troubleshooting) |
+| **Part 2** | **Database Setup, Schema & Updates** | [Create DB & Migrate](documentation/02-database-guide.md#create-mysql-database) · [Schema Tables](documentation/02-database-guide.md#complete-schema-reference) · [Updates & Reset](documentation/02-database-guide.md#updating-rolling-back--resetting) |
+| **Part 3** | **Merchant & Platform Configuration** | [Admin & SMTP/Telegram](documentation/03-merchant-configuration.md#platform-admin-setup) · [Merchants](documentation/03-merchant-configuration.md#creating--promoting-merchants) · [Connect Gateways](documentation/03-merchant-configuration.md#connecting-upi-gateways) |
+| **Part 4** | **Developer API Documentation** | [Auth](documentation/04-api-integration.md#base-urls-rate-limits--auth) · [Create Order](documentation/04-api-integration.md#1-create-payment-order) · [Order Status](documentation/04-api-integration.md#2-check-order--detailed-status) · [Webhooks](documentation/04-api-integration.md#5-webhooks--callbacks) |
+| **Part 5** | **Copy & Paste SDK Code** | [cURL](documentation/05-sdk-code-examples.md#1-curl) · [PHP](documentation/05-sdk-code-examples.md#2-plain-php-client--webhook) · [Laravel](documentation/05-sdk-code-examples.md#3-laravel-http-facade) · [Node.js](documentation/05-sdk-code-examples.md#4-nodejs-fetch--express) · [Python](documentation/05-sdk-code-examples.md#5-python-requests) · [HTML](documentation/05-sdk-code-examples.md#6-html-hosted-checkout-button) |
+| **Release** | **Versioning & Changelog** | [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md) · `update-version.bat` / `update-version.sh` |
 
-## Learning Laravel
+> **Built-In Public Pages:** Once the app is running, open **`/`** for the public landing page and **`/docs`** for interactive browser API docs with one-click copy buttons.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 60-Second Local Quick Start
 
-## Laravel Sponsors
+```bash
+git clone <your-repository-url> New_UPi_Gateway
+cd New_UPi_Gateway
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Configure MySQL in `.env` (`DB_CONNECTION=mysql`, `DB_DATABASE=gateway`, `DB_USERNAME=root`, `DB_PASSWORD=`, `APP_URL=http://127.0.0.1:8000`), create the `gateway` database in MySQL, then run:
 
-### Premium Partners
+```bash
+php artisan migrate --seed
+php artisan serve
+php artisan test
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+*(Full `.env` and XAMPP Apache details: [Part 1: Local Setup & Testing](documentation/01-local-setup-and-testing.md).)*
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Quick Reference: Seeded Accounts & Endpoints
 
-## Code of Conduct
+### Seeded Credentials (`DatabaseSeeder`)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Role | Mobile | Password | `user_token` | Login OTP |
+|---|---|---|---|---|
+| **Admin** | `12345` | `admin123` | `3b5a65c28184fb285ab2751307c8908c` | `NO` |
+| **User** | `9876543210` | `user123` | `88c81a78b6db3f903ce13d65c82a7129` | `YES` |
 
-## Security Vulnerabilities
+### Core Endpoints (`60 req/min` rate limit on `/api/*`)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Purpose | Method & Path | Details |
+|---|---|---|
+| Public Landing / Docs | `GET /`, `GET /docs` | Standalone public pages |
+| Hosted Checkout | `GET /pay/{user_token}` | Supports `?amount=...&mobile=...&name=...` |
+| Create Order | `POST /api/v1/payment/create-order` | [Parameters & responses](documentation/04-api-integration.md#1-create-payment-order) |
+| Check / Status | `POST /api/v1/payment/status` | [Status reference](documentation/04-api-integration.md#2-check-order--detailed-status) |
+| Payouts (UPI / Bank) | `POST /api/v1/payout/upi`, `/bank`, `/status` | [Payout spec](documentation/04-api-integration.md#3-payout-apis-upi--bank) |
+| Incoming Callbacks | `POST /callback/{gateway}` | CSRF-exempt webhooks |
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Built on the Laravel framework (MIT License).
