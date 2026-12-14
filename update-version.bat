@@ -100,7 +100,7 @@ for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd"') d
 if "%TODAY%"=="" set "TODAY=%DATE%"
 
 set "PREV_TAG="
-for /f "delims=" %%t in ('git describe --tags --abbrev=0 2^>nul') do set "PREV_TAG=%%t"
+for /f "delims=" %%t in ('git describe --tags "--abbrev=0" 2^>nul') do set "PREV_TAG=%%t"
 
 if not exist "releases" mkdir "releases"
 set "REL_NOTES=releases\RELEASE-v!NEW_VER!.md"
@@ -113,7 +113,13 @@ set "REL_ZIP=releases\ap-checkout-v!NEW_VER!.zip"
 ) > "%REL_NOTES%"
 
 if not "%PREV_TAG%"=="" (
-    git log "%PREV_TAG%..HEAD" --pretty=format:"- %%s (%%h)" >> "%REL_NOTES%"
+    set "COMMIT_CNT=0"
+    for /f "delims=" %%c in ('git rev-list --count "%PREV_TAG%..HEAD" 2^>nul') do set "COMMIT_CNT=%%c"
+    if "!COMMIT_CNT!"=="0" (
+        echo - Version bump and release maintenance>> "%REL_NOTES%"
+    ) else (
+        git log "%PREV_TAG%..HEAD" --pretty=format:"- %%s (%%h)" >> "%REL_NOTES%"
+    )
 ) else (
     git log -n 20 --pretty=format:"- %%s (%%h)" >> "%REL_NOTES%"
 )
