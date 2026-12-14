@@ -8,6 +8,9 @@
         <h1 class="page-title">API Details 💻</h1>
         <p class="page-subtitle">Developer documentation and API keys for integrating UPI Gateway.</p>
     </div>
+    <a href="{{ route('public.docs') }}" target="_blank" class="btn-primary-g">
+        <i class="ri-book-open-line"></i> Public API Docs &amp; Code Examples
+    </a>
 </div>
 
 <div class="row g-4">
