@@ -73,18 +73,18 @@
                                                         
                                                         <div class="mb-3">
                                                             <label class="form-label text-muted small text-uppercase">Action</label>
-                                                            <select name="status" class="form-select" required style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                                                            <select name="status" class="form-select" required>
                                                                 <option value="1">Approve & Mark Success</option>
                                                                 <option value="2">Reject & Refund Wallet</option>
                                                             </select>
                                                         </div>
                                                         <div class="mb-3">
                                                             <label class="form-label text-muted small text-uppercase">UTR Number (Optional)</label>
-                                                            <input type="text" name="utr_no" class="form-control" placeholder="Enter bank UTR" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                                                            <input type="text" name="utr_no" class="form-control" placeholder="Enter bank UTR">
                                                         </div>
                                                         <div class="mb-3">
                                                             <label class="form-label text-muted small text-uppercase">Remarks / Note</label>
-                                                            <input type="text" name="remark" class="form-control" placeholder="e.g. Processed via IMPS" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                                                            <input type="text" name="remark" class="form-control" placeholder="e.g. Processed via IMPS">
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer border-top-0">
