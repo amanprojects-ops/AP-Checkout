@@ -16,15 +16,15 @@
         <form method="GET" action="{{ route('admin.reports') }}" class="row g-3 align-items-end">
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">Start Date</label>
-                <input type="date" name="start_date" class="form-control" value="{{ request('start_date', now()->startOfMonth()->format('Y-m-d')) }}" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <input type="date" name="start_date" class="form-control" value="{{ request('start_date', now()->startOfMonth()->format('Y-m-d')) }}">
             </div>
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">End Date</label>
-                <input type="date" name="end_date" class="form-control" value="{{ request('end_date', now()->format('Y-m-d')) }}" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <input type="date" name="end_date" class="form-control" value="{{ request('end_date', now()->format('Y-m-d')) }}">
             </div>
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">Gateway</label>
-                <select name="gateway" class="form-select" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <select name="gateway" class="form-select">
                     <option value="">All Gateways</option>
                     <option value="phonepe" {{ request('gateway') == 'phonepe' ? 'selected' : '' }}>PhonePe</option>
                     <option value="bharatpe" {{ request('gateway') == 'bharatpe' ? 'selected' : '' }}>BharatPe</option>
