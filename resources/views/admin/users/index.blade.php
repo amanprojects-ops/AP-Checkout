@@ -18,9 +18,10 @@
         <div class="row g-3 align-items-center">
             <div class="col-md-3">
                 <label class="form-label text-muted small text-uppercase">Role Filter</label>
-                <select class="form-select" id="roleFilter" style="background:var(--bg-card); color:var(--text); border-color:var(--border);">
+                <select class="form-select" id="roleFilter">
                     <option value="">All Roles</option>
                     <option value="Admin">Admin</option>
+                    <option value="Merchant">Merchant</option>
                     <option value="User">User</option>
                 </select>
             </div>
