@@ -121,7 +121,11 @@ echo.>> "%REL_NOTES%"
 
 REM Prepend new release section into CHANGELOG.md
 if exist "CHANGELOG.md" (
-    powershell -NoProfile -Command "$notes = Get-Content -Raw '%REL_NOTES%'; $cl = Get-Content -Raw 'CHANGELOG.md'; if ($cl -match '(?s)^(# Changelog.*?\r?\n\r?\n)(.*)$') { $out = $matches[1] + $notes + \"`r`n\" + $matches[2] } else { $out = \"# Changelog`r`n`r`n\" + $notes + \"`r`n\" + $cl }; Set-Content -NoNewline 'CHANGELOG.md' $out"
+    powershell -NoProfile -Command "$notes = [System.IO.File]::ReadAllText((Join-Path $PWD '%REL_NOTES%')); $cl = [System.IO.File]::ReadAllText((Join-Path $PWD 'CHANGELOG.md')); if ($cl -match '(?s)^(# Changelog.*?\r?\n\r?\n)(.*)$') { $out = $matches[1] + $notes + [Environment]::NewLine + $matches[2] } else { $out = '# Changelog' + [Environment]::NewLine + [Environment]::NewLine + $notes + [Environment]::NewLine + $cl }; [System.IO.File]::WriteAllText((Join-Path $PWD 'CHANGELOG.md'), $out, [System.Text.UTF8Encoding]::new($false))"
+    if errorlevel 1 (
+        echo [ERROR] Failed to update CHANGELOG.md.
+        exit /b 1
+    )
 ) else (
     (
         echo # Changelog
@@ -130,7 +134,7 @@ if exist "CHANGELOG.md" (
     ) > CHANGELOG.md
 )
 
-echo !NEW_VER!> VERSION
+powershell -NoProfile -Command "[System.IO.File]::WriteAllText((Join-Path $PWD 'VERSION'), '!NEW_VER!' + \"`n\", [System.Text.UTF8Encoding]::new($false))"
 
 git add VERSION CHANGELOG.md
 git commit -m "chore(release): bump version to v!NEW_VER!"
